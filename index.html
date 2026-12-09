@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b241f">
+<title>فعّال · النتائج</title>
+<style>
+:root{--bg:#1b241f;--card:#26332b;--card2:#2f3e35;--line:#3a4b40;--text:#f3eee3;--muted:#a9b3a6;--gold:#e0b45c;--green:#7fd48f;--red:#e57b6e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+button,input{font-family:inherit;font-size:15px;color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+header h1{font-size:22px;margin:0;color:var(--gold)}
+.status{margin-inline-start:auto;font-size:13px;color:var(--muted);text-align:left}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-end:5px;animation:pulse 2s infinite}
+.dot.off{background:var(--muted);animation:none}
+@keyframes pulse{50%{opacity:.35}}
+.warn{background:#3a3320;color:var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:6px;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;background:var(--card);border:0;border-radius:20px;padding:9px 12px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#241b08;font-weight:bold}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin:18px 2px 10px}
+h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1;min-width:0}
+.rk{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none;background:var(--card2);font-size:14px}
+.big{font-size:28px;font-weight:bold}
+.bar{height:9px;border-radius:6px;background:#1a221d;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:6px}
+.list .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.chips button{background:var(--card);border:0;border-radius:18px;padding:7px 12px;cursor:pointer;white-space:nowrap;font-size:14px}
+.chips button.on{background:var(--card2);outline:2px solid var(--gold)}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;margin-inline-start:4px}
+.tag.now{background:var(--green);color:#1b241f}
+.tag.chg{background:#4a3d1c;color:var(--gold)}
+.tag.cxl{background:#5a2e29;color:#ffd6d0}
+.tm{width:70px;flex:none;font-weight:bold;font-size:14px}
+.done{opacity:.45}
+.live{background:#28402d55;border-radius:10px}
+.cxl-t{text-decoration:line-through;opacity:.6}
+.blk{display:flex;gap:8px;margin:14px 2px 6px;color:var(--gold);font-weight:bold;font-size:15px}
+.blk small{margin-inline-start:auto;color:var(--muted);font-weight:normal}
+.prs{display:flex;gap:5px;margin-bottom:12px}
+.prs div{flex:1;background:var(--card);border-radius:10px;padding:6px 2px;text-align:center;font-size:13px;font-weight:bold}
+.prs small{display:block;color:var(--muted);font-weight:normal;font-size:11px}
+.prs .nx{background:#3d3a26;color:var(--gold)}
+.vs{font-weight:bold}
+input.search{width:100%;background:#1a221d;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);font-weight:normal;font-size:12px;padding:6px 2px}
+td{padding:8px 2px;border-top:1px solid var(--line);text-align:center}
+td:first-child,th:first-child{text-align:right}
+.empty{text-align:center;padding:60px 10px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="empty">⏳ جارٍ تحميل النتائج…</div></div>
+<script>
+// ═══ الإعداد: رابط مشروع Supabase والمفتاح العام (publishable) — آمن للنشر، يسمح بالقراءة فقط ═══
+const SUPABASE_URL = 'https://gzjyrfwhofaacaoinqnd.supabase.co';
+const PUBLISHABLE_KEY = 'ضع_المفتاح_العام_هنا';
+
+const $ = s => document.querySelector(s);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D = null, updated = 0, tab = 'board', day = null, gFilter = 0, q = '', failed = false;
+const WEEKDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const gById = id => (D.groups.find(g => g.id === id) || { name: '—', color: '#888' });
+const fmtT = t => { if (!t) return ''; let [a, b] = t.split(':').map(Number); const ap = a < 12 ? 'ص' : 'م'; a = a % 12 || 12; return `${a}:${String(b).padStart(2, '0')} ${ap}` };
+const toMin = t => { const [a, b] = String(t || '').split(':').map(Number); return a * 60 + (b || 0) };
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() };
+const timeAgo = ts => new Date(ts).toLocaleString('ar-SA', { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+const vs = gs => gs.map(id => `<span style="color:${gById(id).color}">${h(gById(id).name)}</span>`).join(' <span class="muted">×</span> ');
+const today = () => { const n = WEEKDAYS[new Date().getDay()]; return D.days.includes(n) ? n : D.today };
+
+async function load(){
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/faal_public?id=eq.1&select=data,updated_at`, { headers: { apikey: PUBLISHABLE_KEY }, cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const rows = await r.json();
+    if (!rows.length) { $('#app').innerHTML = '<div class="empty">لم تُنشر النتائج بعد</div>'; return }
+    D = rows[0].data; updated = new Date(rows[0].updated_at).getTime(); failed = false;
+    if (!day || !D.days.includes(day)) day = today();
+    render();
+  } catch(e){ failed = true; if (D) render(); else $('#app').innerHTML = '<div class="empty">تعذر تحميل النتائج، تأكد من الاتصال بالإنترنت</div>' }
+}
+
+function render(){
+  const stale = Date.now() - updated > 10 * 60000;
+  const views = { board, today: todayView, matches, people };
+  $('#app').innerHTML = `
+    <header><h1>⛺ ${h(D.campName)}</h1>
+      <div class="status"><span class="dot ${stale || failed ? 'off' : ''}"></span>${stale ? 'آخر تحديث' : 'مباشر · آخر تحديث'}<br>${timeAgo(updated)}</div></header>
+    ${stale ? `<div class="warn">المخيم غير متصل بالإنترنت حاليًا، والنتائج المعروضة حتى ${timeAgo(updated)}. تتحدث تلقائيًا عند عودة الاتصال.</div>` : ''}
+    <div class="tabs">${[['board','🏆 الترتيب'],['today','📅 الجدول'],['matches','⚽ المباريات'],['people','👥 الأفراد']].map(([k, l]) =>
+      `<button class="${tab===k?'on':''}" onclick="tab='${k}';render();scrollTo(0,0)">${l}</button>`).join('')}</div>
+    ${views[tab]()}
+    <footer>تتحدث الصفحة تلقائيًا كل 30 ثانية · faal.adeeb.sa</footer>`;
+}
+
+function board(){
+  const max = Math.max(1, ...D.groups.map(g => Math.abs(g.total)));
+  return `${D.groups.map((g, i) => `<div class="card" style="border-right:6px solid ${g.color}">
+      <div class="row"><div class="rk" style="background:${g.color};color:#1b241f">${['🥇','🥈','🥉'][i] || g.rank}</div>
+        <b class="sp" style="font-size:18px">${h(g.name)}</b><span class="big" style="color:${g.color}">${g.total}</span></div>
+      <div class="bar"><i style="width:${Math.max(0, g.total) / max * 100}%;background:${g.color}"></i></div>
+      <div class="muted" style="margin-top:8px">جماعية ${g.groupPts}${g.service ? ` (منها خدمة ${g.service})` : ''} · أفراد ${g.norm}${g.ded ? ` · خصومات ${g.ded}` : ''}</div></div>`).join('')}
+    ${D.recent.length ? `<h2>🕒 آخر النتائج</h2><div class="card list">${D.recent.slice(0, 10).map(r => `<div class="it">
+      <span style="font-size:20px">${r.icon}</span><div class="sp"><div>${h(r.title)}</div><div class="muted">${h(r.sub)} · ${new Date(r.ts).toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })}</div></div>
+      ${r.points !== null && r.points !== undefined ? `<b style="color:var(--green)">${r.points > 0 ? '+' : ''}${r.points}</b>` : ''}</div>`).join('')}</div>` : ''}`;
+}
+
+function dayItems(d){
+  const list = D.events.filter(e => e.day === d).sort((a, b) => toMin(a.start) - toMin(b.start));
+  const isToday = d === today(), n = nowMin();
+  list.forEach((e, i) => {
+    const next = list.slice(i + 1).find(x => !x.canceled && toMin(x.start) > toMin(e.start));
+    const end = e.end ? toMin(e.end) : Math.min(toMin(e.start) + 60, next ? toMin(next.start) : 1440);
+    e.state = !isToday || e.canceled ? '' : n >= end ? 'done' : n >= toMin(e.start) ? 'live' : '';
+  });
+  return list;
+}
+function evRow(e){
+  const icon = e.kind === 'match' ? (e.icon || '⚽') : e.kind === 'meal' || /فطور|غداء|عشاء/.test(e.title) ? '🍽' : e.kind === 'program' ? (e.icon || '📖') : '📌';
+  return `<div class="it ${e.state}"><div class="tm ${e.canceled ? 'cxl-t' : ''}">${fmtT(e.start)}</div><span style="font-size:20px">${icon}</span>
+    <div class="sp"><div class="${e.canceled ? 'cxl-t' : ''}"><b>${h(e.title)}</b>${e.state === 'live' ? '<span class="tag now">الآن</span>' : ''}</div>
+      ${e.canceled ? '<span class="tag cxl">أُلغيت</span>' : ''}${e.changed && !e.canceled ? `<span class="tag chg">🔄 تغيّر الموعد · كان ${e.changed.prevDay !== e.day ? h(e.changed.prevDay) + ' ' : ''}${fmtT(e.changed.prevStart)}</span>` : ''}
+      ${e.kind === 'match' ? `<div>${vs(e.groups)}</div>${e.result ? `<div style="color:var(--gold)">🏁 ${h(e.result.text)}</div>` : ''}` : ''}
+      ${e.place ? `<div class="muted">📍 ${h(e.place)}</div>` : ''}</div></div>`;
+}
+function todayView(){
+  const PR = [['fajr','الفجر','🌅'],['dhuhr','الظهر','☀️'],['asr','العصر','🌤'],['maghrib','المغرب','🌇'],['isha','العشاء','🌙']];
+  const items = dayItems(day), p = D.prayers[day], svc = D.service.filter(s => s.day === day).sort((a, b) => toMin(a.start) - toMin(b.start));
+  const isToday = day === today(), n = nowMin(), next = p && isToday ? PR.find(([k]) => p[k] && toMin(p[k]) > n) : null;
+  let body;
+  if (!items.length) body = '<div class="card muted">لا توجد فعاليات في هذا اليوم</div>';
+  else if (!p) body = `<div class="card list">${items.map(evRow).join('')}</div>`;
+  else {
+    const marks = [{ l: 'قبل الفجر', ic: '🌌', t: -1 }].concat(PR.filter(([k]) => p[k]).map(([k, l, ic]) => ({ k, l: 'بعد ' + l, ic, t: toMin(p[k]) })));
+    body = marks.map((b, i) => {
+      const end = marks[i + 1] ? marks[i + 1].t : 1440, its = items.filter(e => toMin(e.start) >= Math.max(b.t, 0) && toMin(e.start) < end);
+      if (!its.length) return '';
+      const live = isToday && n >= Math.max(b.t, 0) && n < end;
+      return `<div class="blk"><span>${b.ic} ${b.l}</span>${live ? '<span class="tag now">الآن</span>' : ''}<small>${b.k ? fmtT(p[b.k]) : ''}</small></div>
+        <div class="card list" style="padding:6px 14px">${its.map(evRow).join('')}</div>`;
+    }).join('');
+  }
+  return `<div class="chips">${D.days.map(d => `<button class="${d === day ? 'on' : ''}" onclick="day='${d}';render()">${h(d)}${d === today() ? ' •' : ''}</button>`).join('')}</div>
+    ${svc.length ? `<div class="card"><h3>🧹 الخدمة</h3>${svc.map(s => `<div class="row" style="padding:5px 0"><b style="color:${gById(s.groupId).color}">${h(gById(s.groupId).name)}</b>
+      <span class="muted sp">${h(s.name)}${s.start ? ' · من ' + fmtT(s.start) + (s.end ? ' إلى ' + fmtT(s.end) : '') : ''}</span></div>`).join('')}</div>` : ''}
+    ${p ? `<div class="prs">${PR.map(([k, l]) => p[k] ? `<div class="${next && next[0] === k ? 'nx' : ''}"><small>${l}</small>${fmtT(p[k]).replace(/ [صم]$/, '')}</div>` : '').join('')}</div>` : ''}
+    ${body}`;
+}
+
+function matches(){
+  const ms = D.events.filter(e => e.kind === 'match');
+  const lg = (D.league || []).map(t => `<h2>📊 جدول الدوري: ${h(t.name)}</h2><div class="card"><table>
+    <tr><th>المجموعة</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>نقاط</th></tr>
+    ${t.rows.map((r, i) => `<tr><td><b style="color:${gById(r.groupId).color}">${i + 1}. ${h(gById(r.groupId).name)}</b></td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td><b style="color:var(--gold)">${r.pts}</b></td></tr>`).join('')}
+    </table><div class="muted" style="margin-top:6px">فوز 3 · تعادل 1 · خسارة 0</div></div>`).join('');
+  if (!ms.length) return lg || '<div class="card muted">لا توجد مباريات</div>';
+  return lg + D.days.filter(d => ms.some(m => m.day === d)).map(d => `<h2>${h(d)}</h2><div class="card list">${ms.filter(m => m.day === d)
+    .sort((a, b) => toMin(a.start) - toMin(b.start)).map(m => `<div class="it"><div class="tm ${m.canceled ? 'cxl-t' : ''}">${fmtT(m.start)}</div>
+      <div class="sp"><div class="vs ${m.canceled ? 'cxl-t' : ''}">${vs(m.groups)}</div><div class="muted">${h(m.title)}${m.place ? ' · ' + h(m.place) : ''}</div>
+      ${m.canceled ? '<span class="tag cxl">أُلغيت</span>' : m.result ? `<div style="color:var(--gold)">🏁 ${h(m.result.text)}</div>` : '<div class="muted">لم تُلعب بعد</div>'}</div></div>`).join('')}</div>`).join('');
+}
+
+function people(){
+  let ms = D.members;
+  if (gFilter) ms = ms.filter(m => m.groupId === gFilter);
+  if (q) ms = ms.filter(m => m.name.includes(q));
+  return `<input class="search" placeholder="🔍 ابحث عن اسم" value="${h(q)}" oninput="q=this.value.trim();render();const i=document.querySelector('.search');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+    <div class="chips"><button class="${!gFilter ? 'on' : ''}" onclick="gFilter=0;render()">الكل</button>
+      ${D.groups.map(g => `<button class="${gFilter === g.id ? 'on' : ''}" onclick="gFilter=${g.id};render()">${h(g.name)}</button>`).join('')}</div>
+    <div class="card list">${ms.map(m => `<div class="it"><div class="rk">${m.rank}</div>
+      <div class="sp">${h(m.name)}<div class="muted"><span style="color:${gById(m.groupId).color}">${h(gById(m.groupId).name)}</span> · ذاتية ${m.self} · نصيب ${m.share}</div></div>
+      <b style="font-size:17px">${m.total}</b></div>`).join('') || '<div class="muted">لا توجد نتائج</div>'}</div>`;
+}
+
+load();
+setInterval(() => { if (!document.hidden && !(tab === 'people' && document.activeElement && document.activeElement.classList.contains('search'))) load() }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load() });
+</script>
+</body>
+</html>
