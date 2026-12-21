@@ -3,24 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b241f">
-<title>فعّال · النتائج</title>
+<meta name="theme-color" content="#FCF9F3">
+<link rel="icon" href="brand/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/icon-192.png">
+<title>فعّال · مخيم أحفاد ٢٦ · النتائج</title>
 <style>
-:root{--bg:#1b241f;--card:#26332b;--card2:#2f3e35;--line:#3a4b40;--text:#f3eee3;--muted:#a9b3a6;--gold:#e0b45c;--green:#7fd48f;--red:#e57b6e}
+/* هوية مخيم أحفاد عبدالله وسويدة */
+@font-face{font-family:'Ahfad';src:url(fonts/ahfad.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Ahfad Naskh';src:url(fonts/naskh.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Ahfad Naskh';src:url(fonts/naskh-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--bg:#FCF9F3;--card:#F4EEE3;--card2:#EAE2D4;--line:#DFD5C3;--text:#2F3A3D;--muted:#6B7275;--gold:#E3904B;--num:#5B1A13;--green:#2E7D5B;--red:#9E2034;--hl:#F7E4D2;--okbg:#DDEFE5}
+h1,h2,.big,.ahfad{font-family:'Ahfad','Ahfad Naskh',Tahoma,sans-serif;font-weight:normal}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Ahfad Naskh',Tahoma,"Segoe UI",Arial,sans-serif}
 button,input{font-family:inherit;font-size:15px;color:inherit}
 .wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-header h1{font-size:22px;margin:0;color:var(--gold)}
+header img{height:46px;width:auto}
+header h1{font-size:28px;margin:0;color:var(--text);line-height:1.1}
+header h1 small{display:block;font-family:'Ahfad Naskh',Tahoma,sans-serif;font-size:13px;color:var(--muted)}
 .status{margin-inline-start:auto;font-size:13px;color:var(--muted);text-align:left}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-end:5px;animation:pulse 2s infinite}
 .dot.off{background:var(--muted);animation:none}
 @keyframes pulse{50%{opacity:.35}}
-.warn{background:#3a3320;color:var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.warn{background:var(--hl);color:var(--num);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:6px;overflow-x:auto}
 .tabs button{flex:1;white-space:nowrap;background:var(--card);border:0;border-radius:20px;padding:9px 12px;cursor:pointer}
-.tabs button.on{background:var(--gold);color:#241b08;font-weight:bold}
+.tabs button.on{background:var(--gold);color:var(--text);font-weight:bold}
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
 h2{font-size:18px;margin:18px 2px 10px}
 h3{font-size:15px;margin:0 0 8px}
@@ -28,8 +37,8 @@ h3{font-size:15px;margin:0 0 8px}
 .row{display:flex;align-items:center;gap:10px}
 .sp{flex:1;min-width:0}
 .rk{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none;background:var(--card2);font-size:14px}
-.big{font-size:28px;font-weight:bold}
-.bar{height:9px;border-radius:6px;background:#1a221d;overflow:hidden;margin-top:8px}
+.big{font-size:30px}
+.bar{height:9px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;border-radius:6px}
 .list .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list .it:last-child{border-bottom:0}
@@ -37,21 +46,21 @@ h3{font-size:15px;margin:0 0 8px}
 .chips button{background:var(--card);border:0;border-radius:18px;padding:7px 12px;cursor:pointer;white-space:nowrap;font-size:14px}
 .chips button.on{background:var(--card2);outline:2px solid var(--gold)}
 .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;margin-inline-start:4px}
-.tag.now{background:var(--green);color:#1b241f}
-.tag.chg{background:#4a3d1c;color:var(--gold)}
-.tag.cxl{background:#5a2e29;color:#ffd6d0}
+.tag.now{background:var(--green);color:var(--bg)}
+.tag.chg{background:var(--hl);color:var(--num)}
+.tag.cxl{background:#F4DCDF;color:var(--red)}
 .tm{width:70px;flex:none;font-weight:bold;font-size:14px}
 .done{opacity:.45}
-.live{background:#28402d55;border-radius:10px}
+.live{background:var(--okbg);border-radius:10px}
 .cxl-t{text-decoration:line-through;opacity:.6}
 .blk{display:flex;gap:8px;margin:14px 2px 6px;color:var(--gold);font-weight:bold;font-size:15px}
 .blk small{margin-inline-start:auto;color:var(--muted);font-weight:normal}
 .prs{display:flex;gap:5px;margin-bottom:12px}
 .prs div{flex:1;background:var(--card);border-radius:10px;padding:6px 2px;text-align:center;font-size:13px;font-weight:bold}
 .prs small{display:block;color:var(--muted);font-weight:normal;font-size:11px}
-.prs .nx{background:#3d3a26;color:var(--gold)}
+.prs .nx{background:var(--hl);color:var(--num)}
 .vs{font-weight:bold}
-input.search{width:100%;background:#1a221d;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+input.search{width:100%;background:#FFFDF9;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{color:var(--muted);font-weight:normal;font-size:12px;padding:6px 2px}
 td{padding:8px 2px;border-top:1px solid var(--line);text-align:center}
@@ -65,13 +74,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 <script>
 // ═══ الإعداد: رابط مشروع Supabase والمفتاح العام (publishable) — آمن للنشر، يسمح بالقراءة فقط ═══
 const SUPABASE_URL = 'https://gzjyrfwhofaacaoinqnd.supabase.co';
-const PUBLISHABLE_KEY = 'sb_publishable__zvfMkU72OgUl4-pT0w7BA__6DqwijD';
+const PUBLISHABLE_KEY = 'ضع_المفتاح_العام_هنا';
 
 const $ = s => document.querySelector(s);
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D = null, updated = 0, tab = 'board', day = null, gFilter = 0, q = '', failed = false;
 const WEEKDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const gById = id => (D.groups.find(g => g.id === id) || { name: '—', color: '#888' });
+const XL = () => D && D.scoring === 'excel';
+const nf = n => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const lum = c => { const m = /^#?([0-9a-f]{6})/i.exec(c || ''); if (!m) return 1; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255 };
+const rkS = c => `background:${c};color:${lum(c) > 0.6 ? '#2F3A3D' : '#FCF9F3'}`;
 const fmtT = t => { if (!t) return ''; let [a, b] = t.split(':').map(Number); const ap = a < 12 ? 'ص' : 'م'; a = a % 12 || 12; return `${a}:${String(b).padStart(2, '0')} ${ap}` };
 const toMin = t => { const [a, b] = String(t || '').split(':').map(Number); return a * 60 + (b || 0) };
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() };
@@ -95,7 +108,7 @@ function render(){
   const stale = Date.now() - updated > 10 * 60000;
   const views = { board, today: todayView, matches, people };
   $('#app').innerHTML = `
-    <header><h1>⛺ ${h(D.campName)}</h1>
+    <header><img src="brand/mark.svg" alt="مخيم أحفاد عبدالله وسويدة"><h1>${h(D.campName)}<small>مخيم أحفاد ٢٦ · النتائج المباشرة</small></h1>
       <div class="status"><span class="dot ${stale || failed ? 'off' : ''}"></span>${stale ? 'آخر تحديث' : 'مباشر · آخر تحديث'}<br>${timeAgo(updated)}</div></header>
     ${stale ? `<div class="warn">المخيم غير متصل بالإنترنت حاليًا، والنتائج المعروضة حتى ${timeAgo(updated)}. تتحدث تلقائيًا عند عودة الاتصال.</div>` : ''}
     <div class="tabs">${[['board','🏆 الترتيب'],['today','📅 الجدول'],['matches','⚽ المباريات'],['people','👥 الأفراد']].map(([k, l]) =>
@@ -107,10 +120,12 @@ function render(){
 function board(){
   const max = Math.max(1, ...D.groups.map(g => Math.abs(g.total)));
   return `${D.groups.map((g, i) => `<div class="card" style="border-right:6px solid ${g.color}">
-      <div class="row"><div class="rk" style="background:${g.color};color:#1b241f">${['🥇','🥈','🥉'][i] || g.rank}</div>
-        <b class="sp" style="font-size:18px">${h(g.name)}</b><span class="big" style="color:${g.color}">${g.total}</span></div>
+      <div class="row"><div class="rk" style="${rkS(g.color)}">${g.rank}</div>
+        <b class="sp" style="font-size:18px">${h(g.name)}</b><span class="big" style="color:var(--num)">${nf(g.total)}</span></div>
       <div class="bar"><i style="width:${Math.max(0, g.total) / max * 100}%;background:${g.color}"></i></div>
-      <div class="muted" style="margin-top:8px">جماعية ${g.groupPts}${g.service ? ` (منها خدمة ${g.service})` : ''} · أفراد ${g.norm}${g.ded ? ` · خصومات ${g.ded}` : ''}</div></div>`).join('')}
+      <div class="muted" style="margin-top:8px">${XL()
+        ? `برامج ومباريات ${nf(g.groupPts - g.service)} · خدمة ${nf(g.service)} · خدمة فردية ${g.dutyAvg < 0 ? '−' + nf(-g.dutyAvg) : '+' + nf(g.dutyAvg)}${(g.ded || g.ldAvg) ? ` · خصومات −${nf((g.ded || 0) + (g.ldAvg || 0))}` : ''}`
+        : `جماعية ${g.groupPts}${g.service ? ` (منها خدمة ${g.service})` : ''} · أفراد ${g.norm}${g.ded ? ` · خصومات ${g.ded}` : ''}`}</div></div>`).join('')}
     ${D.recent.length ? `<h2>🕒 آخر النتائج</h2><div class="card list">${D.recent.slice(0, 10).map(r => `<div class="it">
       <span style="font-size:20px">${r.icon}</span><div class="sp"><div>${h(r.title)}</div><div class="muted">${h(r.sub)} · ${new Date(r.ts).toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })}</div></div>
       ${r.points !== null && r.points !== undefined ? `<b style="color:var(--green)">${r.points > 0 ? '+' : ''}${r.points}</b>` : ''}</div>`).join('')}</div>` : ''}`;
@@ -161,8 +176,8 @@ function todayView(){
 function matches(){
   const ms = D.events.filter(e => e.kind === 'match');
   const lg = (D.league || []).map(t => `<h2>📊 جدول الدوري: ${h(t.name)}</h2><div class="card"><table>
-    <tr><th>المجموعة</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>نقاط</th></tr>
-    ${t.rows.map((r, i) => `<tr><td><b style="color:${gById(r.groupId).color}">${i + 1}. ${h(gById(r.groupId).name)}</b></td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td><b style="color:var(--gold)">${r.pts}</b></td></tr>`).join('')}
+    <tr><th>${XL() ? 'الأسرة' : 'المجموعة'}</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>نقاط</th></tr>
+    ${t.rows.map((r, i) => `<tr><td><b style="color:${gById(r.groupId).color}">${i + 1}. ${h(gById(r.groupId).name)}</b></td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td><b style="color:var(--num)">${i === 0 && r.P ? '🏆 ' : ''}${r.pts}</b></td></tr>`).join('')}
     </table><div class="muted" style="margin-top:6px">فوز 3 · تعادل 1 · خسارة 0</div></div>`).join('');
   if (!ms.length) return lg || '<div class="card muted">لا توجد مباريات</div>';
   return lg + D.days.filter(d => ms.some(m => m.day === d)).map(d => `<h2>${h(d)}</h2><div class="card list">${ms.filter(m => m.day === d)
@@ -179,8 +194,8 @@ function people(){
     <div class="chips"><button class="${!gFilter ? 'on' : ''}" onclick="gFilter=0;render()">الكل</button>
       ${D.groups.map(g => `<button class="${gFilter === g.id ? 'on' : ''}" onclick="gFilter=${g.id};render()">${h(g.name)}</button>`).join('')}</div>
     <div class="card list">${ms.map(m => `<div class="it"><div class="rk">${m.rank}</div>
-      <div class="sp">${h(m.name)}<div class="muted"><span style="color:${gById(m.groupId).color}">${h(gById(m.groupId).name)}</span> · ذاتية ${m.self} · نصيب ${m.share}</div></div>
-      <b style="font-size:17px">${m.total}</b></div>`).join('') || '<div class="muted">لا توجد نتائج</div>'}</div>`;
+      <div class="sp">${h(m.name)}<div class="muted"><span style="color:${gById(m.groupId).color}">${h(gById(m.groupId).name)}</span> · ${XL() ? 'فردي' : 'ذاتية'} ${nf(m.self)} · ${XL() ? 'أسري' : 'نصيب'} ${nf(m.share)}</div></div>
+      <b style="font-size:17px">${nf(m.total)}</b></div>`).join('') || '<div class="muted">لا توجد نتائج</div>'}</div>`;
 }
 
 load();
