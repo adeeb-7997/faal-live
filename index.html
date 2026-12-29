@@ -27,6 +27,8 @@ header h1 small{display:block;font-family:'Ahfad Naskh',Tahoma,sans-serif;font-s
 .dot.off{background:var(--muted);animation:none}
 @keyframes pulse{50%{opacity:.35}}
 .warn{background:var(--hl);color:var(--num);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.maplink{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);color:var(--text);text-decoration:none;font-weight:bold;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.maplink span{color:var(--gold)}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:6px;overflow-x:auto}
 .tabs button{flex:1;white-space:nowrap;background:var(--card);border:0;border-radius:20px;padding:9px 12px;cursor:pointer}
 .tabs button.on{background:var(--gold);color:var(--text);font-weight:bold}
@@ -74,7 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 <script>
 // ═══ الإعداد: رابط مشروع Supabase والمفتاح العام (publishable) — آمن للنشر، يسمح بالقراءة فقط ═══
 const SUPABASE_URL = 'https://gzjyrfwhofaacaoinqnd.supabase.co';
-const PUBLISHABLE_KEY = 'sb_publishable__zvfMkU72OgUl4-pT0w7BA__6DqwijD';
+const PUBLISHABLE_KEY = 'ضع_المفتاح_العام_هنا';
 
 const $ = s => document.querySelector(s);
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -101,7 +103,7 @@ async function load(){
     D = rows[0].data; updated = new Date(rows[0].updated_at).getTime(); failed = false;
     if (!day || !D.days.includes(day)) day = today();
     render();
-  } catch(e){ failed = true; if (D) render(); else $('#app').innerHTML = '<div class="empty">تعذر تحميل النتائج، تأكد من الاتصال بالإنترنت</div>' }
+  } catch(e){ failed = true; if (D) render(); else $('#app').innerHTML = '<div class="empty">تعذر تحميل النتائج، تأكد من الاتصال بالإنترنت</div><a class="maplink" href="map.html">🗺️ دليل المخيم وخريطة الخيام <span>←</span></a>' }
 }
 
 function render(){
@@ -112,6 +114,7 @@ function render(){
       <div class="status"><span class="dot ${stale || failed ? 'off' : ''}"></span>${stale ? 'آخر تحديث' : 'مباشر · آخر تحديث'}<br>${timeAgo(updated)}</div></header>
     ${stale ? `<div class="warn">المخيم غير متصل بالإنترنت حاليًا، والنتائج المعروضة حتى ${timeAgo(updated)}. تتحدث تلقائيًا عند عودة الاتصال.</div>` : ''}
     ${D.dailyOnly ? `<div class="warn" style="background:#E9F1F2;color:#006675">📅 تُعرض نتائج يوم ${h(D.dailyOnly.day)} فقط · المجموع الكلي يُعلن في حفل الختام</div>` : ''}
+    <a class="maplink" href="map.html">🗺️ دليل المخيم وخريطة الخيام <span>←</span></a>
     <div class="tabs">${[['board','🏆 الترتيب'],['today','📅 الجدول'],['matches','⚽ المباريات'],['people','👥 الأفراد']].map(([k, l]) =>
       `<button class="${tab===k?'on':''}" onclick="tab='${k}';render();scrollTo(0,0)">${l}</button>`).join('')}</div>
     ${views[tab]()}
